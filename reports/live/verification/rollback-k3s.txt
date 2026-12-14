@@ -1,0 +1,22 @@
+deployment "backend" successfully rolled out
+Before revision 2
+{"default_prediction":1,"default_probability":0.6871878504753113,"threshold":0.23380392789840698,"model_name":"credit_mlp"}
+deployment.apps/backend env updated
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+error: timed out waiting for the condition
+NAME                      READY   STATUS    RESTARTS      AGE
+backend-79d884858-gmq2w   0/1     Running   0             21s
+backend-85f89857b-l69nj   1/1     Running   1 (58s ago)   18h
+Live response while the new pod is unready
+{"default_prediction":1,"default_probability":0.6871878504753113,"threshold":0.23380392789840698,"model_name":"credit_mlp"}
+deployment.apps/backend rolled back
+deployment "backend" successfully rolled out
+Live response after restore
+{"default_prediction":1,"default_probability":0.6871878504753113,"threshold":0.23380392789840698,"model_name":"credit_mlp"}
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+backend   1/1     1            1           18h
+deployment.apps/backend
+REVISION  CHANGE-CAUSE
+1         <none>
+3         <none>
+4         <none>

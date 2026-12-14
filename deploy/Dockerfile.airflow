@@ -1,0 +1,26 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.11-slim AS baseline
+WORKDIR /opt/scoring
+COPY requirements-api.txt requirements-onnx.txt ./
+RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 \
+ && pip install --no-cache-dir -r requirements-onnx.txt
+COPY src ./src
+COPY scripts/model_training ./scripts/model_training
+COPY data/processed/train.csv data/processed/test.csv ./data/processed/
+COPY params.yaml ./
+COPY models/neural ./models/neural
+RUN python -m scripts.model_training.onnx_conversion validate
+
+FROM apache/airflow:2.11.0-python3.11
+WORKDIR /opt/scoring
+ENV PYTHONPATH=/opt/scoring PYTHONDONTWRITEBYTECODE=1 EVIDENTLY_DISABLE_TELEMETRY=1
+COPY requirements-api.txt requirements-onnx.txt requirements-monitoring.txt requirements-airflow-job.txt ./
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 \
+ && pip install --no-cache-dir "apache-airflow==2.11.0" -r requirements-airflow-job.txt
+COPY --from=baseline /opt/scoring/data ./data
+COPY --from=baseline /opt/scoring/models ./models
+COPY src ./src
+COPY scripts/model_training ./scripts/model_training
+COPY scripts/monitoring ./scripts/monitoring
+COPY params.yaml ./
+COPY deploy/airflow/dags /opt/airflow/dags

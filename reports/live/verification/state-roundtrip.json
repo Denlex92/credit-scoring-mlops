@@ -1,0 +1,9 @@
+{
+  "backend": "S3 / local Moto",
+  "key": "credit-scoring/terraform.tfstate",
+  "versioned": true,
+  "write": true,
+  "readback": true,
+  "local_state": false,
+  "cloud_resources_created": 0
+}

@@ -1,0 +1,86 @@
+{
+  "reference_rows": 5993,
+  "current_rows": 900,
+  "data_drift_share": 0.9130434782608695,
+  "data_drift": true,
+  "supervised": {
+    "status": "evaluated",
+    "current_labeled_rows": 900,
+    "reference": {
+      "roc_auc": 0.7668492328117481,
+      "gini": 0.5336984656234962,
+      "pr_auc": 0.5319834203174628,
+      "ks": 0.41362171609590914,
+      "precision": 0.486050836949783,
+      "recall": 0.5912518853695324,
+      "f1": 0.533514800952705,
+      "accuracy": 0.7712331052895044,
+      "brier": 0.13743206107304562
+    },
+    "current": {
+      "roc_auc": 0.4623269196187737,
+      "gini": -0.0753461607624526,
+      "pr_auc": 0.4264439739147881,
+      "ks": 0.00614397890067734,
+      "precision": 0.4110576923076923,
+      "recall": 0.4253731343283582,
+      "f1": 0.4180929095354523,
+      "accuracy": 0.4711111111111111,
+      "brier": 0.3341400942652168
+    },
+    "performance_decay": true,
+    "possible_concept_drift": true,
+    "calibration_bins": [
+      {
+        "risk_bin": [
+          0.0,
+          0.1
+        ],
+        "reference_rows": 1737,
+        "current_rows": 153,
+        "residual_shift": 0.4100039923258489,
+        "flag": true
+      },
+      {
+        "risk_bin": [
+          0.1,
+          0.2
+        ],
+        "reference_rows": 2264,
+        "current_rows": 297,
+        "residual_shift": 0.3246700413391873,
+        "flag": true
+      },
+      {
+        "risk_bin": [
+          0.2,
+          0.4
+        ],
+        "reference_rows": 1008,
+        "current_rows": 190,
+        "residual_shift": 0.15321386012317942,
+        "flag": true
+      },
+      {
+        "risk_bin": [
+          0.4,
+          0.6
+        ],
+        "reference_rows": 417,
+        "current_rows": 141,
+        "residual_shift": -0.08611719998889289,
+        "flag": false
+      },
+      {
+        "risk_bin": [
+          0.6,
+          0.8
+        ],
+        "reference_rows": 470,
+        "current_rows": 91,
+        "residual_shift": -0.26303564386025524,
+        "flag": true
+      }
+    ]
+  }
+}

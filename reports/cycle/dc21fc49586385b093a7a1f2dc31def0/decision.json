@@ -1,0 +1,13 @@
+{
+  "run_id": "dc21fc49586385b093a7a1f2dc31def0",
+  "batch_sha256": "f4f7fca2a3a5f02d4ecd78f8f8890355b1eaa56ab15beb4527db9a40458735a1",
+  "new_labeled_rows": 900,
+  "triggers": [
+    "data_drift",
+    "performance_decay",
+    "possible_concept_drift"
+  ],
+  "status": "candidate_ready",
+  "baseline_roc_auc": 0.7668492328117481,
+  "candidate_roc_auc": 0.7705421655402119
+}

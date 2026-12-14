@@ -1,0 +1,19 @@
+executor: LocalExecutor
+airflowVersion: 2.11.0
+defaultAirflowRepository: credit-airflow
+defaultAirflowTag: development
+allowPodLaunching: false
+dags:
+  persistence: {enabled: false}
+  gitSync: {enabled: false}
+extraEnvFrom: |
+  - secretRef:
+      name: credit-airflow-storage
+webserver:
+  defaultUser:
+    enabled: false
+config:
+  api:
+    auth_backends: airflow.api.auth.backend.session,airflow.api.auth.backend.basic_auth
+  core:
+    load_examples: "False"

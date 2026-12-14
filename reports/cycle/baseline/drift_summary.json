@@ -1,0 +1,126 @@
+{
+  "reference_rows": 5993,
+  "current_rows": 5993,
+  "data_drift_share": 0.0,
+  "data_drift": false,
+  "supervised": {
+    "status": "evaluated",
+    "current_labeled_rows": 5993,
+    "reference": {
+      "roc_auc": 0.7668492328117481,
+      "gini": 0.5336984656234962,
+      "pr_auc": 0.5319834203174628,
+      "ks": 0.41362171609590914,
+      "precision": 0.486050836949783,
+      "recall": 0.5912518853695324,
+      "f1": 0.533514800952705,
+      "accuracy": 0.7712331052895044,
+      "brier": 0.13743206107304562
+    },
+    "current": {
+      "roc_auc": 0.7668492328117481,
+      "gini": 0.5336984656234962,
+      "pr_auc": 0.5319834203174628,
+      "ks": 0.41362171609590914,
+      "precision": 0.486050836949783,
+      "recall": 0.5912518853695324,
+      "f1": 0.533514800952705,
+      "accuracy": 0.7712331052895044,
+      "brier": 0.13743206107304562
+    },
+    "performance_decay": false,
+    "possible_concept_drift": false,
+    "calibration_bins": [
+      {
+        "risk_bin": [
+          0.0,
+          0.1
+        ],
+        "reference_rows": 1737,
+        "current_rows": 1737,
+        "residual_shift": 0.0,
+        "flag": false
+      },
+      {
+        "risk_bin": [
+          0.1,
+          0.2
+        ],
+        "reference_rows": 2264,
+        "current_rows": 2264,
+        "residual_shift": 0.0,
+        "flag": false
+      },
+      {
+        "risk_bin": [
+          0.2,
+          0.4
+        ],
+        "reference_rows": 1008,
+        "current_rows": 1008,
+        "residual_shift": 0.0,
+        "flag": false
+      },
+      {
+        "risk_bin": [
+          0.4,
+          0.6
+        ],
+        "reference_rows": 417,
+        "current_rows": 417,
+        "residual_shift": 0.0,
+        "flag": false
+      },
+      {
+        "risk_bin": [
+          0.6,
+          0.8
+        ],
+        "reference_rows": 470,
+        "current_rows": 470,
+        "residual_shift": 0.0,
+        "flag": false
+      },
+      {
+        "risk_bin": [
+          0.8,
+          1.0
+        ],
+        "reference_rows": 97,
+        "current_rows": 97,
+        "residual_shift": 0.0,
+        "flag": false
+      }
+    ]
+  },
+  "ab": {
+    "status": "offline_replay",
+    "experiment": "credit-onnx-v1",
+    "control": {
+      "rows": 4815,
+      "metrics": {
+        "roc_auc": 0.7657694195306308,
+        "gini": 0.5315388390612616,
+        "pr_auc": 0.5318157948072125,
+        "ks": 0.4086670085131776,
+        "precision": 0.48489542989930284,
+        "recall": 0.5861423220973783,
+        "f1": 0.5307333615938957,
+        "accuracy": 0.7700934579439253
+      }
+    },
+    "treatment": {
+      "rows": 1178,
+      "metrics": {
+        "roc_auc": 0.7718781597573305,
+        "gini": 0.5437563195146611,
+        "pr_auc": 0.5356794962614285,
+        "ks": 0.44066397034041116,
+        "precision": 0.49842271293375395,
+        "recall": 0.6124031007751938,
+        "f1": 0.5495652173913044,
+        "accuracy": 0.7801358234295416
+      }
+    }
+  }
+}

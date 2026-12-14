@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+WORKDIR /app
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements-api.txt requirements-onnx.txt ./
+RUN pip install --no-cache-dir --index-url "$TORCH_INDEX" torch==2.5.1 \
+    && pip install --no-cache-dir -r requirements-onnx.txt
+COPY src ./src
+COPY scripts/model_training ./scripts/model_training
+COPY data/processed/train.csv data/processed/test.csv ./data/processed/
+COPY params.yaml ./
+COPY models/neural ./models/neural
+RUN python -m scripts.model_training.onnx_conversion validate
+ENTRYPOINT ["python", "-m", "scripts.model_training.onnx_conversion", "benchmark"]

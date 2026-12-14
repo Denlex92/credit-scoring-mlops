@@ -1,0 +1,39 @@
+19:10:32
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 74%/65%   2         8         2          2m15s
+19:10:41
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 65%/65%   2         8         3          2m25s
+19:10:51
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 65%/65%   2         8         3          2m34s
+19:11:00
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 56%/65%   2         8         3          2m43s
+19:11:11
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 56%/65%   2         8         3          2m54s
+19:11:20
+NAME      REFERENCE            TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 164%/65%   2         8         3          3m3s
+19:11:29
+NAME      REFERENCE            TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 156%/65%   2         8         7          3m12s
+19:11:41
+NAME      REFERENCE            TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 156%/65%   2         8         7          3m24s
+19:11:50
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 79%/65%   2         8         7          3m33s
+19:11:59
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 79%/65%   2         8         7          3m42s
+19:12:08
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 62%/65%   2         8         8          3m51s
+19:12:19
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 63%/65%   2         8         8          4m2s
+19:12:28
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 63%/65%   2         8         8          4m12s

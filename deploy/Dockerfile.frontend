@@ -1,0 +1,12 @@
+FROM python:3.11-slim AS assets
+WORKDIR /web
+COPY frontend ./
+RUN python -c "from pathlib import Path; assert all(Path(name).stat().st_size for name in ('index.html', 'app.js', 'style.css'))"
+
+FROM nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:04c98c78c1de60ddeada00d7d2207dcd146ecd07b61b9941c9a5799cfb258d28
+USER root
+RUN apk upgrade --no-cache
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=assets /web/ /usr/share/nginx/html/
+USER 101
+EXPOSE 8080

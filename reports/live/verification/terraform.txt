@@ -1,0 +1,10 @@
+tests\infrastructure.tftest.hcl... in progress
+  run "regional_cpu"... pass
+  run "cpu_and_gpu"... pass
+  run "deny_public_admin"... pass
+  run "deny_public_ingress"... pass
+  run "deny_empty_admin"... pass
+tests\infrastructure.tftest.hcl... tearing down
+tests\infrastructure.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.

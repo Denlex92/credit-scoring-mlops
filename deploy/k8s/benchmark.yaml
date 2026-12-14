@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scoring-cpu-benchmark
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      nodeSelector: {workload: cpu}
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: benchmark
+          image: registry.example.test/credit-benchmark:cpu
+          command: ["/bin/sh", "-ec"]
+          args: ["python -m scripts.model_training.onnx_conversion benchmark --device cpu --report /tmp/results; cat /tmp/results/benchmark.json"]
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scoring-gpu-benchmark
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      nodeSelector: {workload: gpu}
+      tolerations:
+        - {key: workload, operator: Equal, value: gpu, effect: NoSchedule}
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: benchmark
+          image: registry.example.test/credit-benchmark:cuda
+          command: ["/bin/sh", "-ec"]
+          args: ["python -m scripts.model_training.onnx_conversion benchmark --device cuda --report /tmp/results; cat /tmp/results/benchmark.json"]
+          resources:
+            requests: {cpu: "1", memory: 1Gi}
+            limits: {cpu: "1", memory: 2Gi, nvidia.com/gpu: "1"}

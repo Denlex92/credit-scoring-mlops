@@ -1,0 +1,58 @@
+{
+  "uid": "credit-logs",
+  "title": "Скоринг · Журналы API",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Ошибки API по окружениям за 5 минут",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (namespace) (count_over_time({app=\"backend\"} | json | status >= 500 | __error__=\"\" [5m])) or (0 * sum by (namespace) (count_over_time({app=\"backend\"}[5m])))",
+          "queryType": "range",
+          "legendFormat": "{{namespace}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "logs",
+      "title": "Последние запросы к API",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{app=\"backend\"} | json | route=\"/predict\"",
+          "queryType": "range"
+        }
+      ]
+    }
+  ]
+}

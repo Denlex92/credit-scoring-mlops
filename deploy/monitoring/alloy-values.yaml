@@ -1,0 +1,41 @@
+controller:
+  type: deployment
+  replicas: 1
+alloy:
+  configMap:
+    content: |
+      discovery.kubernetes "app" {
+        role = "pod"
+        namespaces {
+          names = ["credit-staging", "credit-production"]
+        }
+      }
+      discovery.relabel "app" {
+        targets = discovery.kubernetes.app.targets
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app"]
+          regex = "backend|frontend"
+          action = "keep"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label = "namespace"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app"]
+          target_label = "app"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          target_label = "pod"
+        }
+      }
+      loki.source.kubernetes "app" {
+        targets = discovery.relabel.app.output
+        forward_to = [loki.write.local.receiver]
+      }
+      loki.write "local" {
+        endpoint {
+          url = "http://loki.monitoring.svc.cluster.local:3100/loki/api/v1/push"
+        }
+      }

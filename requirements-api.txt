@@ -1,0 +1,10 @@
+# Минимальные зависимости для Docker-образа с API
+numpy>=1.26
+pandas>=2.1,<3
+scikit-learn>=1.4
+pyyaml>=6.0
+joblib>=1.3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+prometheus-client>=0.20,<1

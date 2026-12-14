@@ -1,0 +1,2 @@
+bucket = "replace-with-existing-private-state-bucket"
+key    = "credit-scoring/terraform.tfstate"

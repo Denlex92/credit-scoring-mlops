@@ -1,0 +1,61 @@
+[
+  {
+    "stream": {
+      "app": "backend",
+      "detected_level": "unknown",
+      "instance": "credit-production/backend-648f5577f7-hptvr:backend",
+      "job": "loki.source.kubernetes.app",
+      "namespace": "credit-production",
+      "pod": "backend-648f5577f7-hptvr",
+      "service_name": "backend"
+    },
+    "values": [
+      [
+        "1797254793925851070",
+        "{\"method\": \"POST\", \"route\": \"/predict\", \"status\": 200, \"duration_ms\": 2.052}\n"
+      ]
+    ]
+  },
+  {
+    "stream": {
+      "app": "backend",
+      "detected_level": "unknown",
+      "instance": "credit-production/backend-648f5577f7-7wcxb:backend",
+      "job": "loki.source.kubernetes.app",
+      "namespace": "credit-production",
+      "pod": "backend-648f5577f7-7wcxb",
+      "service_name": "backend"
+    },
+    "values": [
+      [
+        "1797254793926340789",
+        "{\"method\": \"POST\", \"route\": \"/predict\", \"status\": 200, \"duration_ms\": 2.418}\n"
+      ]
+    ]
+  },
+  {
+    "stream": {
+      "app": "backend",
+      "detected_level": "unknown",
+      "instance": "credit-production/backend-648f5577f7-4fws7:backend",
+      "job": "loki.source.kubernetes.app",
+      "namespace": "credit-production",
+      "pod": "backend-648f5577f7-4fws7",
+      "service_name": "backend"
+    },
+    "values": [
+      [
+        "1797254793933522993",
+        "{\"method\": \"POST\", \"route\": \"/predict\", \"status\": 200, \"duration_ms\": 1.818}\n"
+      ],
+      [
+        "1797254793923891695",
+        "{\"method\": \"POST\", \"route\": \"/predict\", \"status\": 200, \"duration_ms\": 4.169}\n"
+      ],
+      [
+        "1797254793923068616",
+        "{\"method\": \"POST\", \"route\": \"/predict\", \"status\": 200, \"duration_ms\": 3.13}\n"
+      ]
+    ]
+  }
+]

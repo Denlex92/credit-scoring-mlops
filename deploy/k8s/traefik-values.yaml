@@ -1,0 +1,23 @@
+deployment:
+  replicas: 2
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+providers:
+  kubernetesIngress:
+    enabled: true
+    namespaces: [credit-staging, credit-production]
+service:
+  spec:
+    type: LoadBalancer
+ports:
+  web:
+    nodePort: 30080
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    nodePort: 30443

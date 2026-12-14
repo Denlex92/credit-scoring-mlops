@@ -1,0 +1,25 @@
+{
+  "scenario": "synthetic_shift",
+  "before_labels": {
+    "run_id": "5b647916da4b94f2eeb5811d7960e261",
+    "batch_sha256": "5bb5a2b8efcfb467cc3371d23be324d494cdec89f2af0f459d056eff5b2bc2c7",
+    "new_labeled_rows": 0,
+    "triggers": [
+      "data_drift"
+    ],
+    "status": "waiting_for_new_labels"
+  },
+  "after_labels": {
+    "run_id": "dc21fc49586385b093a7a1f2dc31def0",
+    "batch_sha256": "f4f7fca2a3a5f02d4ecd78f8f8890355b1eaa56ab15beb4527db9a40458735a1",
+    "new_labeled_rows": 900,
+    "triggers": [
+      "data_drift",
+      "performance_decay",
+      "possible_concept_drift"
+    ],
+    "status": "candidate_ready",
+    "baseline_roc_auc": 0.7668492328117481,
+    "candidate_roc_auc": 0.7705421655402119
+  }
+}

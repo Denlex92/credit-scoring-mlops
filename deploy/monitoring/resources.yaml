@@ -1,0 +1,98 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: credit-api
+  namespace: monitoring
+  labels: {release: monitoring}
+spec:
+  selector:
+    matchLabels: {app: backend}
+  namespaceSelector:
+    matchNames: [credit-staging, credit-production]
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: credit-api
+  namespace: monitoring
+  labels: {release: monitoring}
+spec:
+  groups:
+    - name: credit-api
+      rules:
+        - alert: CreditApiUnavailable
+          expr: |
+            max by (namespace) (up{service="backend", namespace=~"credit-(staging|production)"}) == 0
+            or absent(up{service="backend", namespace="credit-staging"})
+            or absent(up{service="backend", namespace="credit-production"})
+          for: 3m
+          labels: {severity: critical}
+          annotations: {summary: "No responding credit API metrics target"}
+        - alert: CreditApiHighErrorRate
+          expr: |
+            (
+              sum by (namespace) (rate(credit_http_requests_total{status=~"5.."}[5m]))
+              / clamp_min(sum by (namespace) (rate(credit_http_requests_total[5m])), 0.001)
+            ) > 0.05
+          for: 5m
+          labels: {severity: warning}
+          annotations: {summary: "Credit API 5xx response rate exceeds 5 percent"}
+        - alert: CreditApiSlowPredictions
+          expr: |
+            histogram_quantile(0.95,
+              sum by (namespace, le) (rate(credit_http_duration_seconds_bucket{route="/predict"}[5m]))
+            ) > 0.25
+          for: 10m
+          labels: {severity: warning}
+          annotations: {summary: "Credit scoring API p95 exceeds 250 ms"}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: credit-loki-alerts
+  namespace: monitoring
+  labels: {grafana_alert: "1"}
+data:
+  credit-log-alerts.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: credit-log-errors
+        folder: Credit scoring
+        interval: 1m
+        rules:
+          - uid: credit-log-errors
+            title: Credit API repeated 5xx in structured logs
+            condition: B
+            data:
+              - refId: A
+                datasourceUid: loki
+                relativeTimeRange: {from: 600, to: 0}
+                model:
+                  refId: A
+                  queryType: instant
+                  expr: 'sum by (namespace) (count_over_time({app="backend"} | json | status >= 500 | __error__="" [5m]))'
+                  datasource: {type: loki, uid: loki}
+              - refId: B
+                datasourceUid: __expr__
+                relativeTimeRange: {from: 0, to: 0}
+                model:
+                  refId: B
+                  type: threshold
+                  expression: A
+                  datasource: {type: __expr__, uid: __expr__}
+                  conditions:
+                    - evaluator: {type: gt, params: [10]}
+                      operator: {type: and}
+                      query: {params: [B]}
+                      reducer: {type: last, params: []}
+                      type: query
+            noDataState: OK
+            execErrState: Error
+            for: 2m
+            labels: {severity: warning}
+            annotations: {summary: "More than ten credit API server errors in five minutes"}

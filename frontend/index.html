@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кредитный скоринг</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><h1>Кредитный скоринг</h1><p>Учебная модель оценивает вероятность дефолта в следующем месяце. Используйте только тестовые данные.</p></header>
+  <form>
+    <label for="features">Признаки клиента, JSON</label>
+    <textarea id="features" rows="16" spellcheck="false" required></textarea>
+    <div class="actions"><button type="submit">Рассчитать</button><button id="example" type="button">Загрузить пример</button></div>
+  </form>
+  <section id="result" aria-live="polite"></section>
+</main>
+<script src="app.js" defer></script>
+</html>

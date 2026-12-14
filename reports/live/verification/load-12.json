@@ -1,0 +1,14 @@
+{
+  "protocol": "HTTPS via Traefik -> Nginx -> FastAPI",
+  "staging_subjects": {
+    "control": 103,
+    "treatment": 17
+  },
+  "sticky_on_replay": true,
+  "production_clients": 12,
+  "elapsed_seconds": 85.04,
+  "valid": 21261,
+  "errors": 0,
+  "valid_per_second": 250.02,
+  "p95_ms": 53.6
+}

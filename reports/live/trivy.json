@@ -1,0 +1,116 @@
+{
+  "tool": "Trivy 0.69.3",
+  "filter": "HIGH,CRITICAL; ignore-unfixed=true",
+  "scans": [
+    {
+      "step": "backend",
+      "artifact": "creditpj-backend:latest",
+      "timestamp": "2026-12-13T22:08:53.409017942+03:00",
+      "report_id": "01a270ce-d721-703a-ab4f-ed1c999ebe14",
+      "image": "sha256:8836d5025cacec66e09da4be7829b36f8f568c61ad01ff6cc6af6c3c190087dd",
+      "os": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "Severity": "HIGH",
+          "PkgName": "libc-bin",
+          "InstalledVersion": "2.41-12+deb13u5",
+          "FixedVersion": "2.41-12+deb13u6"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "Severity": "HIGH",
+          "PkgName": "libc6",
+          "InstalledVersion": "2.41-12+deb13u5",
+          "FixedVersion": "2.41-12+deb13u6"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "Severity": "HIGH",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "Severity": "HIGH",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "Severity": "HIGH",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "Severity": "HIGH",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "Severity": "HIGH",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "Severity": "HIGH",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1"
+        }
+      ],
+      "count": 8,
+      "secrets": 0
+    },
+    {
+      "step": "fixed",
+      "artifact": "creditpj-backend:latest",
+      "timestamp": "2026-12-13T22:10:37.936537608+03:00",
+      "report_id": "01a270d0-6f70-7828-ad63-6c9911c668e4",
+      "image": "sha256:5325e9ecbdf7487cac3198610bb98f7923b8b30e5b0e70877ddfd7d6d74ca946",
+      "os": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "vulnerabilities": [],
+      "count": 0,
+      "secrets": 0
+    },
+    {
+      "step": "frontend",
+      "artifact": "creditpj-frontend:latest",
+      "timestamp": "2026-12-13T22:08:34.453131197+03:00",
+      "report_id": "01a270ce-8d15-71f3-9c8b-db7a0408d023",
+      "image": "sha256:ece07f6c36ccf54e8fbf38f369fe3e4980fa7f6ca674e899a7f0185ed51d5031",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      },
+      "vulnerabilities": [],
+      "count": 0,
+      "secrets": 0
+    },
+    {
+      "step": "secrets",
+      "artifact": ".",
+      "timestamp": "2026-12-13T22:01:48.525927357+03:00",
+      "report_id": "01a270c8-5b6d-7e1e-84df-059e6c61bf8c",
+      "image": null,
+      "os": null,
+      "vulnerabilities": [],
+      "count": 0,
+      "secrets": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+cloud_id = "replace-with-cloud-id"
+folder_id = "replace-with-folder-id"
+admin_cidrs = ["192.0.2.10/32"]
+artifact_bucket = "replace-with-unique-artifact-bucket"
+cluster_version = "1.32"
+enable_gpu = false

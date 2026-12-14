@@ -1,0 +1,34 @@
+[
+  {
+    "labels": {
+      "alertname": "CreditApiUnavailable",
+      "namespace": "credit-staging",
+      "prometheus": "monitoring/monitoring-kube-prometheus-prometheus",
+      "service": "backend",
+      "severity": "critical"
+    },
+    "startsAt": "2026-12-13T19:07:38.627Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "CreditApiUnavailable",
+      "namespace": "credit-production",
+      "prometheus": "monitoring/monitoring-kube-prometheus-prometheus",
+      "service": "backend",
+      "severity": "critical"
+    },
+    "startsAt": "2026-12-13T19:07:38.627Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    }
+  }
+]

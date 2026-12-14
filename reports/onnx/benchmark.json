@@ -1,0 +1,125 @@
+{
+  "platform": "Windows-10-10.0.19044-SP0",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "logical_cpus": 20,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.1+cu121",
+  "onnxruntime": "1.22.1",
+  "threads": 1,
+  "repeats": 1000,
+  "warmup": 30,
+  "results": [
+    {
+      "backend": "pytorch_cpu",
+      "batch_size": 1,
+      "p50_ms": 0.060950000000000004,
+      "p95_ms": 0.078205,
+      "rows_per_sec": 15185.913546594178
+    },
+    {
+      "backend": "onnx_fp32_cpu",
+      "batch_size": 1,
+      "p50_ms": 0.0158,
+      "p95_ms": 0.0167,
+      "rows_per_sec": 61626.82492435307
+    },
+    {
+      "backend": "onnx_int8_cpu",
+      "batch_size": 1,
+      "p50_ms": 0.0186,
+      "p95_ms": 0.024124999999999976,
+      "rows_per_sec": 47859.942663788686
+    },
+    {
+      "backend": "pytorch_cuda",
+      "batch_size": 1,
+      "p50_ms": 0.28675,
+      "p95_ms": 0.813565,
+      "rows_per_sec": 2684.982543585993
+    },
+    {
+      "backend": "pytorch_cpu",
+      "batch_size": 32,
+      "p50_ms": 0.07435,
+      "p95_ms": 0.23054999999999998,
+      "rows_per_sec": 334031.3196116051
+    },
+    {
+      "backend": "onnx_fp32_cpu",
+      "batch_size": 32,
+      "p50_ms": 0.0243,
+      "p95_ms": 0.06590499999999999,
+      "rows_per_sec": 992081.9459687371
+    },
+    {
+      "backend": "onnx_int8_cpu",
+      "batch_size": 32,
+      "p50_ms": 0.0279,
+      "p95_ms": 0.06591499999999999,
+      "rows_per_sec": 970738.3071537347
+    },
+    {
+      "backend": "pytorch_cuda",
+      "batch_size": 32,
+      "p50_ms": 0.30155,
+      "p95_ms": 0.78816,
+      "rows_per_sec": 82545.49675621993
+    },
+    {
+      "backend": "pytorch_cpu",
+      "batch_size": 256,
+      "p50_ms": 0.101,
+      "p95_ms": 0.16885999999999995,
+      "rows_per_sec": 2253941.7567362925
+    },
+    {
+      "backend": "onnx_fp32_cpu",
+      "batch_size": 256,
+      "p50_ms": 0.0785,
+      "p95_ms": 0.1424999999999999,
+      "rows_per_sec": 2940196.8553675823
+    },
+    {
+      "backend": "onnx_int8_cpu",
+      "batch_size": 256,
+      "p50_ms": 0.0833,
+      "p95_ms": 0.16278999999999993,
+      "rows_per_sec": 2682678.9063891773
+    },
+    {
+      "backend": "pytorch_cuda",
+      "batch_size": 256,
+      "p50_ms": 0.3238,
+      "p95_ms": 0.8455999999999995,
+      "rows_per_sec": 610669.5419024265
+    },
+    {
+      "backend": "pytorch_cpu",
+      "batch_size": 1024,
+      "p50_ms": 0.20315,
+      "p95_ms": 0.38003499999999996,
+      "rows_per_sec": 4426192.165034724
+    },
+    {
+      "backend": "onnx_fp32_cpu",
+      "batch_size": 1024,
+      "p50_ms": 0.2732,
+      "p95_ms": 0.47356499999999957,
+      "rows_per_sec": 3375449.538018308
+    },
+    {
+      "backend": "onnx_int8_cpu",
+      "batch_size": 1024,
+      "p50_ms": 0.2701,
+      "p95_ms": 0.39494499999999994,
+      "rows_per_sec": 3483967.2860915535
+    },
+    {
+      "backend": "pytorch_cuda",
+      "batch_size": 1024,
+      "p50_ms": 0.3244,
+      "p95_ms": 0.6923149999999997,
+      "rows_per_sec": 2626448.490189676
+    }
+  ]
+}

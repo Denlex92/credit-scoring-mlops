@@ -1,0 +1,38 @@
+Mon Dec 14 13:26:39 UTC 2026
+NAME       STATUS   ROLES                  AGE   VERSION
+creditpj   Ready    control-plane,master   18h   v1.32.5+k3s1
+NAMESPACE           NAME                                                     READY   STATUS    RESTARTS        AGE
+credit-production   backend-648f5577f7-4fws7                                 1/1     Running   1 (2m44s ago)   18h
+credit-production   backend-648f5577f7-7wcxb                                 1/1     Running   0               47s
+credit-production   backend-648f5577f7-9p4x9                                 1/1     Running   0               62s
+credit-production   backend-648f5577f7-bhhk2                                 1/1     Running   0               32s
+credit-production   backend-648f5577f7-hptvr                                 1/1     Running   1 (2m44s ago)   18h
+credit-production   frontend-75b597f8dd-j5gm9                                1/1     Running   1 (2m44s ago)   18h
+credit-production   frontend-75b597f8dd-rxn27                                1/1     Running   1 (2m44s ago)   18h
+credit-staging      backend-85f89857b-l69nj                                  1/1     Running   1 (2m44s ago)   18h
+credit-staging      frontend-75b597f8dd-946kk                                1/1     Running   1 (2m44s ago)   18h
+ingress-system      traefik-684d7cc47f-kbj2f                                 1/1     Running   1 (2m44s ago)   18h
+kube-system         coredns-697968c856-n9vtt                                 1/1     Running   1 (2m44s ago)   18h
+kube-system         local-path-provisioner-774c6665dc-x492s                  1/1     Running   1 (2m44s ago)   18h
+kube-system         metrics-server-6f4c6675d5-g74zm                          1/1     Running   1 (2m44s ago)   18h
+monitoring          alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   2 (2m44s ago)   18h
+monitoring          alloy-877bdcf47-gwbzx                                    2/2     Running   2 (2m44s ago)   18h
+monitoring          loki-0                                                   2/2     Running   2 (2m44s ago)   18h
+monitoring          monitoring-grafana-74bb8dbc89-4h6l2                      4/4     Running   4 (2m44s ago)   18h
+monitoring          monitoring-kube-prometheus-operator-9c7867796-bbbr6      1/1     Running   1 (2m44s ago)   18h
+monitoring          monitoring-kube-state-metrics-76cf67545f-289c5           1/1     Running   1 (2m44s ago)   18h
+monitoring          prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   2 (2m44s ago)   18h
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+backend   Deployment/backend   cpu: 66%/65%   2         8         5          18h
+LAST SEEN   TYPE     REASON              OBJECT                            MESSAGE
+18h         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 2; reason: Current number of replicas below Spec.MinReplicas
+18h         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 3; reason: cpu resource utilization (percentage of request) above target
+18h         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 7; reason: cpu resource utilization (percentage of request) above target
+18h         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 8; reason: cpu resource utilization (percentage of request) above target
+18h         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 2; reason: All metrics below target
+62s         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 3; reason: cpu resource utilization (percentage of request) above target
+47s         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 4; reason: cpu resource utilization (percentage of request) above target
+32s         Normal   SuccessfulRescale   horizontalpodautoscaler/backend   New size: 5; reason: cpu resource utilization (percentage of request) above target
+NAMESPACE           NAME      CLASS     HOSTS                    ADDRESS   PORTS     AGE
+credit-production   scoring   traefik   production.credit.test             80, 443   18h
+credit-staging      scoring   traefik   staging.credit.test                80, 443   18h

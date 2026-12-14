@@ -1,0 +1,49 @@
+{
+  "mode": "airflow dags test + local Moto S3",
+  "objects": 15,
+  "idempotent": true,
+  "decisions": {
+    "drift": {
+      "run_id": "a28b7430f2bbde1afd02058780a01522",
+      "batch_sha256": "dbfd0b61228cda3b3232214d4b62871b9f9da8684993ac8fdcf65a9223c8d715",
+      "new_labeled_rows": 0,
+      "triggers": [
+        "data_drift"
+      ],
+      "status": "waiting_for_new_labels",
+      "s3_source_version": "94179bbd-d3ff-4986-b437-3cca3f051891"
+    },
+    "data": {
+      "run_id": "c5d54950619d597dbd4c74aadc757d70",
+      "batch_sha256": "656b4fe1a25b4aacbbde3fccb16ba919b90389cfd3f4922060ae48d727da1d7d",
+      "new_labeled_rows": 900,
+      "triggers": [
+        "new_labeled_data",
+        "data_drift",
+        "performance_decay",
+        "possible_concept_drift"
+      ],
+      "status": "candidate_ready",
+      "baseline_roc_auc": 0.7668492328117481,
+      "candidate_roc_auc": 0.7705201082922003,
+      "s3_source_version": "a599059e-5e6f-462f-b118-c1aa3e2b7c19",
+      "candidate_prefix": "candidates/a054c13b58014054fca89813e8bded87"
+    },
+    "schedule": {
+      "run_id": "c5d54950619d597dbd4c74aadc757d70",
+      "batch_sha256": "656b4fe1a25b4aacbbde3fccb16ba919b90389cfd3f4922060ae48d727da1d7d",
+      "new_labeled_rows": 900,
+      "triggers": [
+        "scheduled_check",
+        "data_drift",
+        "performance_decay",
+        "possible_concept_drift"
+      ],
+      "status": "candidate_ready",
+      "baseline_roc_auc": 0.7668492328117481,
+      "candidate_roc_auc": 0.7705201082922003,
+      "s3_source_version": "a599059e-5e6f-462f-b118-c1aa3e2b7c19",
+      "candidate_prefix": "candidates/a054c13b58014054fca89813e8bded87"
+    }
+  }
+}

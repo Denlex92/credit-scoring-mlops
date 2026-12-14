@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.11-slim AS training
+WORKDIR /app
+ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1
+COPY requirements-api.txt requirements-onnx.txt ./
+RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 \
+    && pip install -r requirements-onnx.txt "dvc[s3]>=3,<4"
+COPY src ./src
+COPY scripts/model_training ./scripts/model_training
+COPY params.yaml dvc.yaml dvc.lock ./
+COPY .dvc/config ./.dvc/config
+RUN printf '[core]\n    no_scm = true\n' >> .dvc/config
+COPY data/raw/UCI_Credit_Card.csv.dvc ./data/raw/UCI_Credit_Card.csv.dvc
+COPY data/processed/train.csv data/processed/test.csv ./data/processed/
+COPY models/neural ./models/neural
+RUN dvc version && python -m scripts.model_training.onnx_conversion validate
+
+FROM python:3.11-slim AS wheels
+WORKDIR /build
+COPY requirements-api.txt ./
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements-api.txt "onnxruntime==1.22.1"
+
+FROM python:3.11-slim AS runtime
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    MODEL_PATH=models/neural/credit_mlp.onnx META_PATH=models/neural/model_meta.json
+RUN export DEBIAN_FRONTEND=noninteractive && apt-get update \
+    && apt-get upgrade --yes --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 app \
+    && useradd --uid 10001 --gid app --no-create-home app
+RUN --mount=type=bind,from=wheels,source=/wheels,target=/wheels \
+    pip install --no-cache-dir --no-index --find-links=/wheels /wheels/*.whl \
+    && pip uninstall --yes pip setuptools wheel
+COPY src ./src
+COPY params.yaml ./
+COPY --from=training /app/models/neural/credit_mlp.onnx /app/models/neural/credit_mlp_int8.onnx /app/models/neural/model_meta.json ./models/neural/
+USER 10001:10001
+EXPOSE 8000
+CMD ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

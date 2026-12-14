@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Сырой CSV версионируется через DVC. Готовые выборки и нейросеть входят в учебную поставку.
+# (dvc add / outs в dvc.yaml сами дописывают нужные пути в .gitignore)
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+models/rebuilt/
+reports/rebuilt/
+# Локальное состояние и пересоздаваемые отчёты
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+backend.hcl
+reports/production-drift/
+reports/retraining/
+reports/predictions.csv
+reports/api_server*.log
+.venv-airflow/

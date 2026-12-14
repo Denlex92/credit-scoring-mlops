@@ -1,0 +1,236 @@
+name: Production MLOps
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: credit-production-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          docker build -f deploy/Dockerfile.backend -t credit-backend:ci .
+          docker build -f deploy/Dockerfile.frontend -t credit-frontend:ci .
+          docker save credit-backend:ci credit-frontend:ci | gzip -1 > images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-images
+          path: images.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-images
+      - run: docker load -i images.tar.gz
+      - name: Test both images
+        id: smoke
+        run: |
+          docker network create credit-ci
+          docker run -d --name backend --network credit-ci \
+            --health-cmd 'python -c "import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8000/health\", timeout=2)"' \
+            --health-interval 2s --health-timeout 3s --health-retries 25 \
+            credit-backend:ci
+          for attempt in {1..30}; do
+            status="$(docker inspect --format '{{.State.Health.Status}}' backend)"
+            [[ "$status" == healthy ]] && break
+            [[ "$status" == unhealthy ]] && exit 1
+            sleep 2
+          done
+          [[ "$status" == healthy ]]
+          docker run -d --name frontend --network credit-ci -p 127.0.0.1:8080:8080 credit-frontend:ci
+          bash deploy/smoke.sh http://127.0.0.1:8080
+      - name: Scan tracked source for exposed secrets
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret
+          exit-code: '1'
+      - name: Check backend image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: credit-backend:ci
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Check frontend image
+        if: ${{ !cancelled() && steps.smoke.outcome == 'success' }}
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: credit-frontend:ci
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          skip-setup-trivy: true
+      - name: Container logs
+        if: failure()
+        run: |
+          docker ps -a
+          docker logs backend || true
+          docker logs frontend || true
+
+  verification:
+    runs-on: ubuntu-latest
+    env:
+      EVIDENTLY_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate artifacts and model lifecycle
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          python -m pip install -r requirements-cycle.txt
+          python -m scripts.model_training.onnx_conversion validate
+          python -m pytest -q tests/test_production.py
+          python -m scripts.demo_cycle --out "$RUNNER_TEMP/cycle"
+      - name: Render both environments
+        run: |
+          kubectl kustomize deploy/k8s/staging >/dev/null
+          kubectl kustomize deploy/k8s/production >/dev/null
+          kubectl kustomize deploy/monitoring >/dev/null
+          bash tests/rollback.sh
+      - uses: hashicorp/setup-terraform@v3
+      - working-directory: infra/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+          terraform test -no-color
+
+  deploy-monitor:
+    name: Deploy and monitor on disposable K3s
+    needs: [test, verification]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-images
+      - name: Start isolated cluster and load tested images
+        run: |
+          echo "CREDIT_LAB=$RUNNER_TEMP/credit-lab" >> "$GITHUB_ENV"
+          docker load -i images.tar.gz
+          docker tag credit-backend:ci creditpj-backend:latest
+          docker tag credit-frontend:ci creditpj-frontend:latest
+          docker run -d --name creditpj-k3s --privileged --tmpfs /run --tmpfs /var/run \
+            -p 127.0.0.1:16443:6443 \
+            rancher/k3s:v1.32.5-k3s1@sha256:b75eac801bbc91b4584769c840f346683c7740d72f83e630088370f8e1eb2c8a \
+            server --tls-san 127.0.0.1 --disable traefik --disable servicelb --node-name creditpj
+          for i in {1..60}; do
+            if docker exec creditpj-k3s kubectl get node creditpj >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec creditpj-k3s kubectl get node creditpj
+      - name: Deploy staging, smoke test and deploy production
+        run: bash deploy/local/deploy.sh
+      - name: Monitor readiness, predictions and Prometheus counters
+        run: bash deploy/local/ci-monitor.sh
+      - name: Diagnostics
+        if: failure()
+        run: |
+          docker logs --tail 25 creditpj-k3s || true
+          docker exec creditpj-k3s kubectl get pods -A || true
+          docker exec creditpj-k3s kubectl get events -A --sort-by=.lastTimestamp | tail -25 || true
+      - name: Stop temporary cluster
+        if: always()
+        run: docker rm -fv creditpj-k3s || true
+
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.CLOUD_DEPLOY_ENABLED == 'true'
+    needs: deploy-monitor
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    outputs:
+      backend: ${{ steps.images.outputs.backend }}
+      frontend: ${{ steps.images.outputs.frontend }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-images
+      - run: docker load -i images.tar.gz
+      - name: Publish tested images
+        id: images
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          registry="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for component in backend frontend; do
+            image="$registry/$component:$GITHUB_SHA"
+            docker tag "credit-$component:ci" "$image"
+            docker push "$image"
+            digest="$(docker buildx imagetools inspect --format '{{json .Manifest.Digest}}' "$image" | tr -d '"')"
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            printf '%s=%s@%s\n' "$component" "$registry/$component" "$digest" >> "$GITHUB_OUTPUT"
+          done
+
+  staging:
+    needs: publish
+    runs-on: [self-hosted, linux, credit-cloud]
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deploy to staging
+        env:
+          SCORING_HOST: ${{ vars.SCORING_HOST }}
+          BACKEND_IMAGE: ${{ needs.publish.outputs.backend }}
+          FRONTEND_IMAGE: ${{ needs.publish.outputs.frontend }}
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+          SCORING_EXPERIMENT_KEY: ${{ secrets.SCORING_EXPERIMENT_KEY }}
+        run: bash deploy/release.sh staging
+      - name: Monitor staging rollout
+        env:
+          SCORING_HOST: ${{ vars.SCORING_HOST }}
+        run: bash deploy/smoke.sh "https://$SCORING_HOST"
+
+  production:
+    needs: [publish, staging]
+    runs-on: [self-hosted, linux, credit-cloud]
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deploy to production
+        env:
+          SCORING_HOST: ${{ vars.SCORING_HOST }}
+          BACKEND_IMAGE: ${{ needs.publish.outputs.backend }}
+          FRONTEND_IMAGE: ${{ needs.publish.outputs.frontend }}
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+          SCORING_EXPERIMENT_KEY: ${{ secrets.SCORING_EXPERIMENT_KEY }}
+        run: bash deploy/release.sh production
+      - name: Monitor production rollout
+        env:
+          SCORING_HOST: ${{ vars.SCORING_HOST }}
+        run: bash deploy/smoke.sh "https://$SCORING_HOST"

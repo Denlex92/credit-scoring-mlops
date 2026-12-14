@@ -1,0 +1,20 @@
+[
+  {
+    "name": "CreditApiUnavailable",
+    "state": "inactive",
+    "health": "ok",
+    "lastEvaluation": "2026-12-14T13:26:38.629431922Z"
+  },
+  {
+    "name": "CreditApiHighErrorRate",
+    "state": "inactive",
+    "health": "ok",
+    "lastEvaluation": "2026-12-14T13:26:38.629918066Z"
+  },
+  {
+    "name": "CreditApiSlowPredictions",
+    "state": "inactive",
+    "health": "ok",
+    "lastEvaluation": "2026-12-14T13:26:38.630138804Z"
+  }
+]

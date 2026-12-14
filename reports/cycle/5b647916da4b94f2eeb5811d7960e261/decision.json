@@ -1,0 +1,9 @@
+{
+  "run_id": "5b647916da4b94f2eeb5811d7960e261",
+  "batch_sha256": "5bb5a2b8efcfb467cc3371d23be324d494cdec89f2af0f459d056eff5b2bc2c7",
+  "new_labeled_rows": 0,
+  "triggers": [
+    "data_drift"
+  ],
+  "status": "waiting_for_new_labels"
+}

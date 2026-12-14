@@ -1,0 +1,9 @@
+{
+  "reference_rows": 5993,
+  "current_rows": 900,
+  "data_drift_share": 0.9130434782608695,
+  "data_drift": true,
+  "supervised": {
+    "status": "waiting_for_outcomes"
+  }
+}

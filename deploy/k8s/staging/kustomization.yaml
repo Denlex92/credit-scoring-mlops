@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: credit-staging
+resources: [../base]
+configMapGenerator:
+  - name: scoring-config
+    behavior: merge
+    literals:
+      - TREATMENT_MODEL=models/neural/credit_mlp_int8.onnx
+      - TREATMENT_PERCENT=20
+      - EXPERIMENT_ID=credit-onnx-v1
+replicas:
+  - {name: backend, count: 1}
+  - {name: frontend, count: 1}
